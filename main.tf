@@ -19,7 +19,7 @@ module "security_group" {
 module "ec2_instance" {
   source = "./modules/ec2-instance"
 
-  ami_id             = data.aws_ami.amazon_linux.id
+  ami_id             = local.ami_map[local.environment]
   instance_type      = var.instance_type
   subnet_id          = module.vpc.subnet_id
   security_group_ids = [module.security_group.sg_id]
